@@ -1,0 +1,59 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python-version
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs & coverage
+*.log
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.idea/
+.vscode/
+
+# --- Django / Project specific ---
+# SQLite DB
+db.sqlite3
+
+# Local settings (optional user-edited)
+meteo/settings.json
+
+# App cache
+meteo/cache.json
+
+# Generated charts
+meteo/static/charts/
+
+# Collected static (if used)
+staticfiles/
+
+# Env files
+.env
+.env.*
+
+# Optional exports
+*.pdf
+*.csv
+*.ics

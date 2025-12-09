@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Meteo Planner – Web</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet"/>
+
+</head>
+<body>
+{% csrf_token %}
+<div class="container">
+
+    <h1>Meteo Planner <span class="accent">Web</span></h1>
+
+    <!-- Panel importu -->
+    <div class="card">
+        <h2>Import miast</h2>
+        <div class="row">
+            <input type="file" id="csv" class="input-file">
+            <button onclick="uploadCities()" class="btn primary">
+                <span class="material-symbols-rounded">upload_file</span>
+                Import CSV
+            </button>
+        </div>
+        <p id="status"></p>
+    </div>
+
+    <!-- Panel wyboru -->
+    <div class="card">
+        <h2>Wybór parametrów</h2>
+
+        <div class="row">
+            <select id="city" class="input"></select>
+            <input type="date" id="date" class="input">
+            <button onclick="getForecast()" class="btn accent">
+                <span class="material-symbols-rounded">cloud_sync</span>
+                Pobierz prognozę
+            </button>
+        </div>
+    </div>
+
+    <!-- Filtry -->
+    <div class="card">
+        <h2>Filtry</h2>
+        <div class="row">
+
+            <div class="filter-col">
+                <label>Od godziny</label>
+                <input type="number" id="hour_from" class="input" min="0" max="23" value="8">
+            </div>
+
+            <div class="filter-col">
+                <label>Do godziny</label>
+                <input type="number" id="hour_to" class="input" min="0" max="23" value="20">
+            </div>
+
+            <div class="filter-col">
+                <label>Opad</label>
+                <select id="precip" class="input">
+                    <option value="any">Dowolny</option>
+                    <option value="no">Brak opadu</option>
+                    <option value="yes">Z opadem</option>
+                </select>
+            </div>
+
+            <div class="filter-col">
+                <label>Wiatr ≤</label>
+                <input type="number" id="wind_max" class="input" value="8">
+            </div>
+
+            <div class="filter-col">
+                <label>Sortowanie</label>
+                <select id="sort_by" class="input">
+                    <option value="hour_asc">Godzina rosnąco</option>
+                    <option value="hour_desc">Godzina malejąco</option>
+                    <option value="temp_asc">Temperatura rosnąco</option>
+                    <option value="temp_desc">Temperatura malejąco</option>
+                </select>
+            </div>
+
+            <button onclick="getForecast()" class="btn primary">Zastosuj</button>
+        </div>
+    </div>
+
+    <!-- Baner OFFLINE / komunikaty API -->
+    <div id="banner" class="card" style="display:none; border-left:5px solid #ff9800;">
+        <strong id="bannerText">Tryb offline.</strong>
+    </div>
+
+    <!-- Podsumowanie -->
+    <div class="card summary-card">
+        <h2>Podsumowanie dnia</h2>
+        <p id="summary">Wybierz miasto i datę.</p>
+    </div>
+
+    <!-- Tabela -->
+    <div class="card">
+        <h2>Dane godzinowe</h2>
+
+        <table id="tbl">
+            <thead>
+                <tr>
+                    <th>Godzina</th>
+                    <th>Temperatura</th>
+                    <th>Opad</th>
+                    <th>Wiatr</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="row" style="margin-top:12px;">
+            <button class="btn" onclick="exportCSV()">
+                <span class="material-symbols-rounded">download</span>
+                Eksport CSV
+            </button>
+            <button class="btn" onclick="exportICS()">
+                <span class="material-symbols-rounded">event</span>
+                Generuj ICS
+            </button>
+        </div>
+    </div>
+
+    <!-- Wykres -->
+    <div class="card">
+        <h2>Wykres temperatur</h2>
+        <canvas id="chart" height="120"></canvas>
+        <div class="row" style="margin-top:12px;">
+            <button class="btn" onclick="saveChartPng()">
+                <span class="material-symbols-rounded">image</span>
+                Zapisz PNG
+            </button>
+            <button class="btn" onclick="exportPDF()">
+                <span class="material-symbols-rounded">picture_as_pdf</span>
+                Raport PDF
+            </button>
+        </div>
+    </div>
+
+    <div id="pdfCard" class="card" style="display:none;">
+        <h2>Podgląd PDF</h2>
+        <iframe id="pdfPreview" style="width:100%; height:600px; border:1px solid #e0e0e0; border-radius:8px;"></iframe>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
